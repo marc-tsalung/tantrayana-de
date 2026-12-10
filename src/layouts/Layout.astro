@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/manrope/wght.css';
+import '../styles/seite.css';
+import { pfad, seiten, inhalt, tsalung, type Sprache } from '../lib/seiten';
+interface Props { title: string; description?: string; key_: string; sp: Sprache; og?: string; offen?: boolean; stand?: string | null }
+const { title, description, key_, sp, og, offen = false, stand } = Astro.props;
+const T = {
+  de: { leiste: 'Vom Lesen zum Üben: Kurse in Tsa Lung & Tog Chöd ab 1. Februar 2027 auf tsalung.de →', unter: 'Wissen zum tibetischen Buddhismus', logo: 'Logo: Flamme', buddh: 'Buddhismus', ueber: 'Über mich', kurse: 'Kurse auf tsalung.de ↗', menue: 'Menü', fuss: 'Kurse in Tsa Lung & Tog Chöd:', zum: 'Zum Inhalt springen', impr: 'Impressum', daten: 'Datenschutz' },
+  en: { leiste: 'From reading to practice: Tsa Lung & Tog Chöd classes from February 1, 2027 on tsalung.de →', unter: 'Understanding Tibetan Buddhism', logo: 'Logo: flame', buddh: 'Buddhism', ueber: 'About me', kurse: 'Classes on tsalung.de ↗', menue: 'Menu', fuss: 'Classes in Tsa Lung & Tog Chöd:', zum: 'Skip to content', impr: 'Imprint', daten: 'Privacy Policy' },
+}[sp];
+const andere: Sprache = sp === 'de' ? 'en' : 'de';
+const seite = seiten.find(s => s.key === key_);
+// Rechtstexte und 404 haben kein englisches Gegenstück: der Umschalter führt dort zur Startseite der anderen Sprache.
+const gegen = seite && seite.en !== null ? pfad(key_, andere) : pfad('start', andere);
+const wechsel = andere === 'en' ? 'English' : 'Deutsch';
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+const paar = seite && seite.en !== null && !!inhalt(key_, 'en') && !!inhalt(key_, 'de');
+const abs = (p: string) => new URL(p, site).href;
+const name = sp === 'en' ? 'Marc Kessler' : 'Marc Keßler';
+const marc = { '@type': 'Person', name, url: abs(pfad('ueber', sp)) };
+const ld = key_ === 'start'
+  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Tantrayana', url, inLanguage: sp, description, author: marc }
+  : key_.startsWith('kap')
+    ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: sp, url, mainEntityOfPage: url, author: marc, publisher: marc, ...(og && { image: abs(og) }), ...(stand && { dateModified: stand }) }
+    : null;
+const kap = key_ === 'start' || key_.startsWith('kap');
+---
+<!doctype html>
+<html lang={sp}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+{offen || !seite ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+{paar && <><link rel="alternate" hreflang="de" href={abs(pfad(key_, 'de'))}><link rel="alternate" hreflang="en" href={abs(pfad(key_, 'en'))}><link rel="alternate" hreflang="x-default" href={abs(pfad(key_, 'de'))}></>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta name="theme-color" content="#f5f3ef">
+<meta property="og:site_name" content="Tantrayana">
+<meta property="og:type" content={key_.startsWith('kap') ? 'article' : 'website'}>
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:url" content={url}>
+<meta property="og:locale" content={sp === 'de' ? 'de_DE' : 'en_US'}>
+{og && <><meta property="og:image" content={abs(og)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></>}
+{ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+</head>
+<body id="top">
+<a class="sprung" href="#haupt">{T.zum}</a>
+<a class="leiste" href={tsalung('kurse/')}>{T.leiste}</a>
+<header class="kopf">
+<div class="kopf-in">
+<a class="marke" href={pfad('start', sp)}><img src="/logo.svg" alt={T.logo} width="22" height="48"><span><span class="serif wm">Tantrayana</span><span class="wm2">{T.unter}</span></span></a>
+<div class="kopf-re">
+<details class="menue">
+<summary aria-label={T.menue}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+<nav class="nav" aria-label={T.menue}><a href={pfad('start', sp) + '#inhalt'} class:list={{ hier: kap && key_ !== 'start' }}>{T.buddh}</a><a href={pfad('ueber', sp)} class:list={{ hier: key_ === 'ueber' }}>{T.ueber}</a><a class="pille" href={tsalung('kurse/')}>{T.kurse}</a></nav>
+</details>
+<nav class="nav breit" aria-label={T.menue}><a href={pfad('start', sp) + '#inhalt'} class:list={{ hier: kap && key_ !== 'start' }}>{T.buddh}</a><a href={pfad('ueber', sp)} class:list={{ hier: key_ === 'ueber' }}>{T.ueber}</a><a class="pille" href={tsalung('kurse/')}>{T.kurse}</a></nav>
+<a class="sprache" href={gegen} lang={andere} hreflang={andere}>{wechsel}</a>
+</div>
+</div>
+</header>
+<main id="haupt">
+<slot />
+</main>
+<footer class="fuss">
+<div class="fuss-in">
+<div class="fuss-marke"><img src="/logo.svg" alt="" width="14" height="32"><span>{name} · Tantrayana · Waldburg</span></div>
+<span>{T.fuss} <a href={tsalung()}>tsalung.de</a></span>
+<span><a href="mailto:marc@tantrayana.de">marc@tantrayana.de</a> · <a href="/impressum/" hreflang="de">{T.impr}</a> · <a href="/datenschutz/" hreflang="de">{T.daten}</a> · <a href={gegen} lang={andere} hreflang={andere}>{wechsel}</a></span>
+</div>
+</footer>
+</body>
+</html>

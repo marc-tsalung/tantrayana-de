@@ -1,0 +1,23 @@
+[
+ {"key":"start","datei":"Main","de":"","en":"","titel":{"de":"Startseite","en":"Home"}},
+ {"key":"kap01","datei":"Kapitel-01-Einfuehrung","de":"einfuehrung","en":"introduction","titel":{"de":"Einführung","en":"Introduction"}},
+ {"key":"kap02","datei":"Kapitel-02-Buddha","de":"buddha","en":"buddha","titel":{"de":"Buddha","en":"Buddha"}},
+ {"key":"kap03","datei":"Kapitel-03-Buddhismus","de":"was-ist-buddhismus","en":"what-is-buddhism","titel":{"de":"Was ist Buddhismus?","en":"What is Buddhism?"}},
+ {"key":"kap04","datei":"Kapitel-04-Dharma","de":"dharma","en":"dharma","titel":{"de":"Dharma","en":"Dharma"}},
+ {"key":"kap05","datei":"Kapitel-05-Gelebter-Buddhismus","de":"gelebter-buddhismus","en":"lived-buddhism","titel":{"de":"Gelebter Buddhismus","en":"Lived Buddhism"}},
+ {"key":"kap06","datei":"Kapitel-06-Sangha","de":"sangha","en":"sangha","titel":{"de":"Sangha","en":"Sangha"}},
+ {"key":"kap07","datei":"Kapitel-07-Samsara","de":"samsara","en":"samsara","titel":{"de":"Samsara","en":"Samsara"}},
+ {"key":"kap08","datei":"Kapitel-08-Tibetischer-Buddhismus","de":"tibetischer-buddhismus","en":"tibetan-buddhism","titel":{"de":"Tibetischer Buddhismus","en":"Tibetan Buddhism"}},
+ {"key":"kap09","datei":"Kapitel-09-Mitgefuehl","de":"mitgefuehl","en":"compassion","titel":{"de":"Mitgefühl","en":"Compassion"}},
+ {"key":"kap10","datei":"Kapitel-10-Weisheit","de":"weisheit","en":"wisdom","titel":{"de":"Weisheit","en":"Wisdom"}},
+ {"key":"kap11","datei":"Kapitel-11-Weisheit-und-Mitgefuehl","de":"weisheit-und-mitgefuehl","en":"wisdom-and-compassion","titel":{"de":"Weisheit & Mitgefühl","en":"Wisdom & Compassion"}},
+ {"key":"kap12","datei":"Kapitel-12-Symbolik","de":"symbolik","en":"symbolism","titel":{"de":"Symbolik","en":"Symbolism"}},
+ {"key":"kap13","datei":"Kapitel-13-Tulku-Lobsang","de":"tulku-lobsang-rinpoche","en":"tulku-lobsang-rinpoche","titel":{"de":"Tulku Lobsang Rinpoche","en":"Tulku Lobsang Rinpoche"}},
+ {"key":"kap14","datei":"Kapitel-14-Meditation","de":"meditation","en":"meditation","titel":{"de":"Meditation","en":"Meditation"}},
+ {"key":"kap15","datei":"Kapitel-15-Energiekoerper","de":"energiekoerper","en":"energy-body","titel":{"de":"Der Energiekörper","en":"The Energy Body"}},
+ {"key":"kap16","datei":"Kapitel-16-Tsa-Lung-und-Tog-Choed","de":"tsa-lung-und-tog-choed","en":"tsa-lung-and-tog-choed","titel":{"de":"Tsa Lung & Tog Chöd","en":"Tsa Lung & Tog Chöd"}},
+ {"key":"kap17","datei":"Kapitel-17-Vorschlaege","de":"vorschlaege","en":"suggestions-for-practice","titel":{"de":"Vorschläge für die eigene Praxis","en":"Suggestions for Your Own Practice"}},
+ {"key":"ueber","datei":"UeberMich","de":"ueber-mich","en":"about","titel":{"de":"Über mich","en":"About me"}},
+ {"key":"impressum","datei":"Impressum","de":"impressum","en":null,"titel":{"de":"Impressum","en":"Impressum"}},
+ {"key":"datenschutz","datei":"Datenschutz","de":"datenschutz","en":null,"titel":{"de":"Datenschutz","en":"Datenschutz"}}
+]
