@@ -25,9 +25,9 @@ main figure img{height:auto}
 .kopf{border-bottom:1px solid var(--linie);position:relative}
 .kopf-in{max-width:1240px;margin:0 auto;padding:22px var(--rand);display:flex;gap:24px;align-items:center;justify-content:space-between}
 .marke{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}.marke:hover{color:var(--text)}
-.marke img{height:48px;width:auto}
-.marke>span{display:flex;flex-direction:column;gap:2px}
-.wm{font-size:34px;line-height:1}.wm2{font-size:15px;color:var(--text-leise)}
+.marke img{height:58px;width:auto}
+.marke>span{display:flex;flex-direction:column;gap:4px}
+.wm{font-size:42px;line-height:1}.wm2{font-size:18px;color:var(--text-leise)}
 .kopf-re{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .nav{display:flex;gap:28px;align-items:center}
 .nav a,.sprache{color:var(--text);text-decoration:none}.nav a:hover,.nav a.hier,.sprache:hover{color:var(--akzent)}
@@ -46,7 +46,7 @@ main figure img{height:auto}
 
 @media (max-width:960px){.menue{display:block}.nav.breit{display:none}.kopf-re{gap:12px}
  .side{order:2;max-width:none !important;flex-basis:100% !important}}
-@media (max-width:640px){.wm{font-size:28px}.wm2{font-size:13px;max-width:150px}.kopf-in{padding-top:16px;padding-bottom:16px;gap:12px}.marke{gap:10px}.marke img{height:40px}.leiste{font-size:14px;padding:10px 16px}
+@media (max-width:640px){.wm{font-size:32px}.wm2{font-size:15px;max-width:150px}.kopf-in{padding-top:16px;padding-bottom:16px;gap:12px}.marke{gap:10px}.marke img{height:46px}.leiste{font-size:14px;padding:10px 16px}
  .zt,.ks{font-size:20px !important}.zg{font-size:22px !important}.art h2{font-size:29px}.art p{font-size:17px}
  .toc img{flex-basis:96px !important;width:96px !important;height:72px !important}.toc a{gap:16px !important}
  .fuss-in{flex-direction:column;align-items:flex-start}}
@@ -56,3 +56,4 @@ main figure img{height:auto}
 .nav.breit a:not(.pille){padding:12px 0}
 .fuss a{display:inline-block;padding:4px 0}
 @media (max-width:640px){.fuss a{padding:13px 0}}
+@media (max-width:360px){.wm{font-size:28px}.marke img{height:40px}}
