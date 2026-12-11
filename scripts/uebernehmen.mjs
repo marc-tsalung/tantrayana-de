@@ -5,6 +5,8 @@ import path from 'node:path';
 const [quelle, sprache = 'de'] = process.argv.slice(2);
 const seiten = JSON.parse(fs.readFileSync('src/lib/seiten.json', 'utf8'));
 const bilder = JSON.parse(fs.readFileSync('scripts/bilder.json', 'utf8'));
+// Farben des Designs -> Variablen aus src/styles/seite.css
+const FARBEN = {'#f5f3ef': 'grund', '#1f1c19': 'text', '#5e5750': 'text-leise', '#8e4122': 'akzent', '#5e2a16': 'akzent-dunkel', '#d6cec2': 'linie', '#8c847b': 'rahmen', '#eae5dd': 'flaeche', '#efe1d7': 'kursband', '#ffffff': 'weiss'};
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const monate = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 for (const s of seiten) {
@@ -26,6 +28,11 @@ for (const s of seiten) {
   b = b.replace(/minmax\((\d{3})px, 1fr\)/g, 'minmax(min($1px, 100%), 1fr)')
     .replace('height: 520px', 'height: clamp(240px, 42vw, 520px)').replace('height: 540px', 'height: clamp(280px, 50vw, 540px)')
     .replaceAll('height: 420px', 'height: clamp(230px, 45vw, 420px)');
+  b = b.replace(/style="[^"]*"/g, s => s.replace(/#[0-9a-f]{3,6}\b/gi, f => {
+    const n = FARBEN[f.toLowerCase()];
+    if (!n) console.log('Farbe ohne Variable:', f, 'in', s.slice(0, 60));
+    return n ? `var(--${n})` : f;
+  }));
   const d = h.match(/Stand: (\d+)\. (\S+) (\d{4})/);
   const rest = b.match(/[\w-]+\.dc\.html[^"]*|_blob[^"]*/);
   if (rest) throw new Error('nicht umgesetzt: ' + rest[0] + ' in ' + f);

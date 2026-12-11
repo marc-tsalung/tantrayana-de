@@ -19,7 +19,7 @@ const og = i ? await vorschau(i.html) : undefined;
 {i ? <Layout title={i.title} description={i.description} key_={key_} sp={sp} og={og} stand={i.stand}><Fragment set:html={html} /></Layout>
 : <Layout title={`${titel} – tantrayana.de`} key_={key_} sp={sp} offen>
 <div class="hinweis" id="inhalt">
-<p class="eb" style="color:#8e4122">English version</p>
+<p class="eb" style="color:var(--akzent)">English version</p>
 <h1 class="serif">{key_ === 'start' ? 'Tantrayana' : titel}</h1>
 <p>The English translation of this page is in progress.</p>
 <p><a href={pfad(key_, 'de')} hreflang="de">Read this page in German</a></p>
