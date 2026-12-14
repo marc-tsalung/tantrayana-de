@@ -3,6 +3,9 @@ import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/manrope/wght.css';
 import '../styles/seite.css';
+// Vorladen der beiden Hauptschriften: Sie sind dann meist vor dem ersten Bild da, der Text springt nicht.
+import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import newsreaderUrl from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import { pfad, seiten, inhalt, tsalung, type Sprache } from '../lib/seiten';
 interface Props { title: string; description?: string; key_: string; sp: Sprache; og?: string; offen?: boolean; stand?: string | null }
 const { title, description, key_, sp, og, offen = false, stand } = Astro.props;
@@ -34,6 +37,8 @@ const kap = key_ === 'start' || key_.startsWith('kap');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin>
 {description && <meta name="description" content={description}>}
 {offen || !seite ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
 {paar && <><link rel="alternate" hreflang="de" href={abs(pfad(key_, 'de'))}><link rel="alternate" hreflang="en" href={abs(pfad(key_, 'en'))}><link rel="alternate" hreflang="x-default" href={abs(pfad(key_, 'de'))}></>}

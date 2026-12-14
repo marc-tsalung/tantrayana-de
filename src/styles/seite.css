@@ -1,5 +1,9 @@
+/* Ersatzschriften mit den Maßen von Manrope und Newsreader: Beim Wechsel auf die Webschrift springt der Text nicht (Maße aus den Schriftdateien berechnet, 14.12.2026) */
+@font-face{font-family:'Manrope Ersatz';src:local('Arial'),local('Liberation Sans'),local('Arimo');size-adjust:98.88%;ascent-override:107.8%;descent-override:30.34%;line-gap-override:0%}
+@font-face{font-family:'Newsreader Ersatz';src:local('Georgia'),local('Gelasio');size-adjust:92.07%;ascent-override:79.83%;descent-override:28.78%;line-gap-override:0%}
+@font-face{font-family:'Newsreader Ersatz';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic'),local('Gelasio Italic');size-adjust:84.15%;ascent-override:87.34%;descent-override:31.49%;line-gap-override:0%}
 :root{--grund:#f5f3ef;--text:#1f1c19;--text-leise:#5e5750;--akzent:#8e4122;--akzent-dunkel:#5e2a16;--linie:#d6cec2;--rahmen:#8c847b;--flaeche:#eae5dd;--kursband:#efe1d7;--weiss:#ffffff;
- --rand:clamp(20px,4vw,40px);--serif:'Newsreader Variable',Georgia,serif;--sans:'Manrope Variable',system-ui,sans-serif}
+ --rand:clamp(20px,4vw,40px);--serif:'Newsreader Variable','Newsreader Ersatz',Georgia,serif;--sans:'Manrope Variable','Manrope Ersatz',system-ui,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--grund);color:var(--text);font-family:var(--sans);overflow-wrap:break-word}
 a{color:var(--akzent)}a:hover{color:var(--akzent-dunkel)}
