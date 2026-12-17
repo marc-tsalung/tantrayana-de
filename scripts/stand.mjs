@@ -14,7 +14,10 @@ function text(iso, sprache) {
   return sprache === 'en' ? `Last updated: ${MONATE.en[m - 1]} ${t}, ${j}` : `Stand: ${t}. ${MONATE.de[m - 1]} ${j}`;
 }
 
-const ohneDatum = (seite, sprache) => JSON.stringify({ ...seite, stand: null, html: seite.html.replace(MUSTER[sprache], '#STAND#') });
+// Verglichen wird nur der Text (Titel, Beschreibung, sichtbarer Text, Alt-Texte), nicht Gestaltung
+// oder Datumszeile: Eine reine Layout- oder Schriftänderung setzt kein neues Datum.
+const nurText = h => h.replace(/alt="([^"]*)"/g, ' $1 ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const ohneDatum = (seite, sprache) => JSON.stringify([seite.title, seite.description, nurText(seite.html.replace(MUSTER[sprache], '#STAND#'))]);
 
 // seite = { title, description, stand, html } wie neu erzeugt; ziel = Pfad der bisherigen JSON-Datei.
 // Gibt die Seite mit passendem stand und passender Datumszeile im HTML zurück.
