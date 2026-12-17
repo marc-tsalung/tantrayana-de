@@ -2,6 +2,7 @@
 // Aufruf: node scripts/uebernehmen.mjs <Ordner mit *.dc.html> [de|en]
 import fs from 'node:fs';
 import path from 'node:path';
+import { standSetzen } from './stand.mjs';
 const [quelle, sprache = 'de'] = process.argv.slice(2);
 const seiten = JSON.parse(fs.readFileSync('src/lib/seiten.json', 'utf8'));
 const bilder = JSON.parse(fs.readFileSync('scripts/bilder.json', 'utf8'));
@@ -37,11 +38,12 @@ for (const s of seiten) {
   const rest = b.match(/[\w-]+\.dc\.html[^"]*|_blob[^"]*/);
   if (rest) throw new Error('nicht umgesetzt: ' + rest[0] + ' in ' + f);
   fs.mkdirSync('src/inhalt/' + sprache, { recursive: true });
-  fs.writeFileSync(`src/inhalt/${sprache}/${s.key}.json`, JSON.stringify({
+  const ziel = `src/inhalt/${sprache}/${s.key}.json`;
+  fs.writeFileSync(ziel, JSON.stringify(standSetzen({
     title: unesc(h.match(/<title>(.*?)<\/title>/)[1]),
     description: unesc(h.match(/name="description" content="([^"]*)"/)?.[1] ?? ''),
     stand: d ? `${d[3]}-${String(monate.indexOf(d[2]) + 1).padStart(2, '0')}-${d[1].padStart(2, '0')}` : null,
     html: b,
-  }, null, 1) + '\n');
+  }, ziel, sprache), null, 1) + '\n');
 }
 console.log('übernommen:', sprache);
