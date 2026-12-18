@@ -12,7 +12,7 @@ export const bild = (name: string) => {
 /** Setzt Links und Bilder in einem übernommenen Seiteninhalt. */
 export async function fertig(html: string, sp: Sprache) {
   html = html.replace(/\{\{link:(\w+)\}\}/g, (_, k) => pfad(k, sp))
-    .replace(/href="https:\/\/tsalung\.de\/?([^"]*)"/g, (_, p) => `href="${tsalung(p)}"`)
+    .replace(/href="https:\/\/tsalung\.de\/?([^"]*)"/g, (_, p) => `href="${tsalung(p, sp)}"`)
     .replaceAll('"bild:logo.svg"', '"/logo.svg"');
   let nr = 0;
   const teile = html.split(/(<img src="bild:[^>]+>)/);

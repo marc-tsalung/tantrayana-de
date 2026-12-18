@@ -35,7 +35,7 @@ main figure img{height:auto}
 .kopf-re{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:600}
 .nav{display:flex;gap:28px;align-items:center}
 .nav a,.sprache{color:var(--text);text-decoration:none}.nav a:hover,.nav a.hier,.sprache:hover{color:var(--akzent)}
-.nav .pille{border:1px solid var(--rahmen);padding:11px 20px;border-radius:999px;white-space:nowrap}
+.nav .pille,.nav .pille:hover{color:var(--text)}.nav .pille{background:#e07a45;border:1px solid #e07a45;font-weight:700;padding:11px 20px;border-radius:999px;white-space:nowrap}.nav .pille:hover{background:#f09a6a;border-color:#f09a6a}
 .menue{display:none}
 .menue summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .menue summary::-webkit-details-marker{display:none}
@@ -61,3 +61,4 @@ main figure img{height:auto}
 .fuss a{display:inline-block;padding:4px 0}
 @media (max-width:640px){.fuss a{padding:13px 0}}
 @media (max-width:360px){.wm{font-size:28px}.marke img{height:40px}}
+@media (min-width:961px) and (max-width:1020px){.kopf .nav.breit{gap:16px}.kopf-re{gap:16px}}
