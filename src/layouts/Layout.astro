@@ -11,7 +11,7 @@ interface Props { title: string; description?: string; key_: string; sp: Sprache
 const { title, description, key_, sp, og, offen = false, stand } = Astro.props;
 const T = {
   de: { leiste: 'Vom Lesen zum Üben: Kurse in Tsa Lung & Tog Chöd ab 1. Februar 2027 auf tsalung.de →', unter: 'Wissen zum tibetischen Buddhismus', logo: 'Logo: Flamme', buddh: 'Buddhismus', ueber: 'Über mich', kurse: 'Neu: Kurse auf tsalung.de ↗', menue: 'Menü', fuss: 'Kurse in Tsa Lung & Tog Chöd:', zum: 'Zum Inhalt springen', impr: 'Impressum', daten: 'Datenschutz' },
-  en: { leiste: 'From reading to practice: Tsa Lung & Tog Chöd classes from February 1, 2027 on tsalung.de →', unter: 'Understanding Tibetan Buddhism', logo: 'Logo: flame', buddh: 'Buddhism', ueber: 'About me', kurse: 'New: Classes on tsalung.de ↗', menue: 'Menu', fuss: 'Classes in Tsa Lung & Tog Chöd:', zum: 'Skip to content', impr: 'Imprint', daten: 'Privacy Policy' },
+  en: { leiste: 'From reading to practice: Tsa Lung & Tog Chöd classes from February 1, 2027 on tsalung.de →', unter: 'Understanding Tibetan Buddhism', logo: 'Logo: flame', buddh: 'Buddhism', ueber: 'About me', kurse: 'New: Classes on tsalung.de ↗', menue: 'Menu', fuss: 'Classes in Tsa Lung & Tog Chöd:', zum: 'Skip to content', impr: 'Imprint (German)', daten: 'Privacy Policy (German)' },
 }[sp];
 const andere: Sprache = sp === 'de' ? 'en' : 'de';
 const seite = seiten.find(s => s.key === key_);
@@ -43,6 +43,7 @@ const kap = key_ === 'start' || key_.startsWith('kap');
 {offen || !seite ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
 {paar && <><link rel="alternate" hreflang="de" href={abs(pfad(key_, 'de'))}><link rel="alternate" hreflang="en" href={abs(pfad(key_, 'en'))}><link rel="alternate" hreflang="x-default" href={abs(pfad(key_, 'de'))}></>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" href="/sitemap-index.xml">
 <meta name="theme-color" content="#f5f3ef">
 <meta property="og:site_name" content="Tantrayana">
