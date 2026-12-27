@@ -54,6 +54,7 @@ const kap = key_ === 'start' || key_.startsWith('kap');
 <meta property="og:locale" content={sp === 'de' ? 'de_DE' : 'en_US'}>
 {og && <><meta property="og:image" content={abs(og)}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></>}
 {ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+<script is:inline defer src="/seite.js"></script>
 </head>
 <body id="top">
 <a class="sprung" href="#haupt">{T.zum}</a>
